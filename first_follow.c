@@ -1,11 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
-/*
- * FIRST and FOLLOW computation for a context-free grammar.
- *
- * Input format and examples are documented in README.md. Symbols are
- * whitespace-separated, alternatives use |, and epsilon is written as the
- * word "epsilon". This program uses only standard C library facilities.
- */
+
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
