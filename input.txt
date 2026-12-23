@@ -1,0 +1,38 @@
+# Five grammars covering expression syntax, epsilon, chains, recursion, and nullable suffixes.
+5
+E
+8
+E -> T E'
+E' -> + T E'
+E' -> epsilon
+T -> F T'
+T' -> * F T'
+T' -> epsilon
+F -> ( E )
+F -> id
+S
+4
+S -> A B
+A -> a
+A -> epsilon
+B -> b
+S
+4
+S -> A
+A -> B
+B -> c
+B -> epsilon
+S
+5
+S -> A B
+A -> a A
+A -> epsilon
+B -> b B
+B -> epsilon
+S
+5
+S -> A C
+A -> B
+B -> epsilon
+C -> c
+C -> epsilon
