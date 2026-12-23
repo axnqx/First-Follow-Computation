@@ -1,0 +1,344 @@
+FIRST and FOLLOW computation: 5 test case(s)
+
+========================================================================
+TEST CASE 1
+========================================================================
+Start symbol: E
+Grammar:
+  E -> T E'
+  E' -> + T E'
+  E' -> epsilon
+  T -> F T'
+  T' -> * F T'
+  T' -> epsilon
+  F -> ( E )
+  F -> id
+
+FIRST computation (rounds continue until a round adds nothing):
+  FIRST iteration 1:
+    FIRST(E') adds +, epsilon
+    FIRST(T') adds epsilon, *
+    FIRST(F) adds (, id
+  FIRST sets:
+    E: { }
+    E': { +, epsilon }
+    T: { }
+    T': { *, epsilon }
+    F: { (, id }
+  FIRST iteration 2:
+    FIRST(T) adds (, id
+  FIRST sets:
+    E: { }
+    E': { +, epsilon }
+    T: { (, id }
+    T': { *, epsilon }
+    F: { (, id }
+  FIRST iteration 3:
+    FIRST(E) adds (, id
+  FIRST sets:
+    E: { (, id }
+    E': { +, epsilon }
+    T: { (, id }
+    T': { *, epsilon }
+    F: { (, id }
+  FIRST iteration 4:
+    No additions; FIRST has converged.
+  FIRST sets:
+    E: { (, id }
+    E': { +, epsilon }
+    T: { (, id }
+    T': { *, epsilon }
+    F: { (, id }
+
+FOLLOW computation (rounds continue until a round adds nothing):
+  FOLLOW iteration 1:
+    FOLLOW(E) adds )
+    FOLLOW(E') adds $
+    FOLLOW(T) adds +, $
+    FOLLOW(T') adds +, $
+    FOLLOW(F) adds +, *, $
+  FOLLOW sets:
+    E: { ), $ }
+    E': { $ }
+    T: { +, $ }
+    T': { +, $ }
+    F: { *, +, $ }
+  FOLLOW iteration 2:
+    FOLLOW(E') adds )
+    FOLLOW(T) adds )
+    FOLLOW(T') adds )
+    FOLLOW(F) adds )
+  FOLLOW sets:
+    E: { ), $ }
+    E': { ), $ }
+    T: { ), +, $ }
+    T': { ), +, $ }
+    F: { ), *, +, $ }
+  FOLLOW iteration 3:
+    No additions; FOLLOW has converged.
+  FOLLOW sets:
+    E: { ), $ }
+    E': { ), $ }
+    T: { ), +, $ }
+    T': { ), +, $ }
+    F: { ), *, +, $ }
+
+Final result:
+  FIRST sets:
+    E: { (, id }
+    E': { +, epsilon }
+    T: { (, id }
+    T': { *, epsilon }
+    F: { (, id }
+  FOLLOW sets:
+    E: { ), $ }
+    E': { ), $ }
+    T: { ), +, $ }
+    T': { ), +, $ }
+    F: { ), *, +, $ }
+
+========================================================================
+TEST CASE 2
+========================================================================
+Start symbol: S
+Grammar:
+  S -> A B
+  A -> a
+  A -> epsilon
+  B -> b
+
+FIRST computation (rounds continue until a round adds nothing):
+  FIRST iteration 1:
+    FIRST(A) adds a, epsilon
+    FIRST(B) adds b
+  FIRST sets:
+    S: { }
+    A: { a, epsilon }
+    B: { b }
+  FIRST iteration 2:
+    FIRST(S) adds a, b
+  FIRST sets:
+    S: { a, b }
+    A: { a, epsilon }
+    B: { b }
+  FIRST iteration 3:
+    No additions; FIRST has converged.
+  FIRST sets:
+    S: { a, b }
+    A: { a, epsilon }
+    B: { b }
+
+FOLLOW computation (rounds continue until a round adds nothing):
+  FOLLOW iteration 1:
+    FOLLOW(A) adds b
+    FOLLOW(B) adds $
+  FOLLOW sets:
+    S: { $ }
+    A: { b }
+    B: { $ }
+  FOLLOW iteration 2:
+    No additions; FOLLOW has converged.
+  FOLLOW sets:
+    S: { $ }
+    A: { b }
+    B: { $ }
+
+Final result:
+  FIRST sets:
+    S: { a, b }
+    A: { a, epsilon }
+    B: { b }
+  FOLLOW sets:
+    S: { $ }
+    A: { b }
+    B: { $ }
+
+========================================================================
+TEST CASE 3
+========================================================================
+Start symbol: S
+Grammar:
+  S -> A
+  A -> B
+  B -> c
+  B -> epsilon
+
+FIRST computation (rounds continue until a round adds nothing):
+  FIRST iteration 1:
+    FIRST(B) adds c, epsilon
+  FIRST sets:
+    S: { }
+    A: { }
+    B: { c, epsilon }
+  FIRST iteration 2:
+    FIRST(A) adds c, epsilon
+  FIRST sets:
+    S: { }
+    A: { c, epsilon }
+    B: { c, epsilon }
+  FIRST iteration 3:
+    FIRST(S) adds c, epsilon
+  FIRST sets:
+    S: { c, epsilon }
+    A: { c, epsilon }
+    B: { c, epsilon }
+  FIRST iteration 4:
+    No additions; FIRST has converged.
+  FIRST sets:
+    S: { c, epsilon }
+    A: { c, epsilon }
+    B: { c, epsilon }
+
+FOLLOW computation (rounds continue until a round adds nothing):
+  FOLLOW iteration 1:
+    FOLLOW(A) adds $
+    FOLLOW(B) adds $
+  FOLLOW sets:
+    S: { $ }
+    A: { $ }
+    B: { $ }
+  FOLLOW iteration 2:
+    No additions; FOLLOW has converged.
+  FOLLOW sets:
+    S: { $ }
+    A: { $ }
+    B: { $ }
+
+Final result:
+  FIRST sets:
+    S: { c, epsilon }
+    A: { c, epsilon }
+    B: { c, epsilon }
+  FOLLOW sets:
+    S: { $ }
+    A: { $ }
+    B: { $ }
+
+========================================================================
+TEST CASE 4
+========================================================================
+Start symbol: S
+Grammar:
+  S -> A B
+  A -> a A
+  A -> epsilon
+  B -> b B
+  B -> epsilon
+
+FIRST computation (rounds continue until a round adds nothing):
+  FIRST iteration 1:
+    FIRST(A) adds a, epsilon
+    FIRST(B) adds epsilon, b
+  FIRST sets:
+    S: { }
+    A: { a, epsilon }
+    B: { b, epsilon }
+  FIRST iteration 2:
+    FIRST(S) adds a, epsilon, b
+  FIRST sets:
+    S: { a, b, epsilon }
+    A: { a, epsilon }
+    B: { b, epsilon }
+  FIRST iteration 3:
+    No additions; FIRST has converged.
+  FIRST sets:
+    S: { a, b, epsilon }
+    A: { a, epsilon }
+    B: { b, epsilon }
+
+FOLLOW computation (rounds continue until a round adds nothing):
+  FOLLOW iteration 1:
+    FOLLOW(A) adds b, $
+    FOLLOW(B) adds $
+  FOLLOW sets:
+    S: { $ }
+    A: { b, $ }
+    B: { $ }
+  FOLLOW iteration 2:
+    No additions; FOLLOW has converged.
+  FOLLOW sets:
+    S: { $ }
+    A: { b, $ }
+    B: { $ }
+
+Final result:
+  FIRST sets:
+    S: { a, b, epsilon }
+    A: { a, epsilon }
+    B: { b, epsilon }
+  FOLLOW sets:
+    S: { $ }
+    A: { b, $ }
+    B: { $ }
+
+========================================================================
+TEST CASE 5
+========================================================================
+Start symbol: S
+Grammar:
+  S -> A C
+  A -> B
+  B -> epsilon
+  C -> c
+  C -> epsilon
+
+FIRST computation (rounds continue until a round adds nothing):
+  FIRST iteration 1:
+    FIRST(B) adds epsilon
+    FIRST(C) adds epsilon, c
+  FIRST sets:
+    S: { }
+    A: { }
+    B: { epsilon }
+    C: { c, epsilon }
+  FIRST iteration 2:
+    FIRST(A) adds epsilon
+  FIRST sets:
+    S: { }
+    A: { epsilon }
+    B: { epsilon }
+    C: { c, epsilon }
+  FIRST iteration 3:
+    FIRST(S) adds epsilon, c
+  FIRST sets:
+    S: { c, epsilon }
+    A: { epsilon }
+    B: { epsilon }
+    C: { c, epsilon }
+  FIRST iteration 4:
+    No additions; FIRST has converged.
+  FIRST sets:
+    S: { c, epsilon }
+    A: { epsilon }
+    B: { epsilon }
+    C: { c, epsilon }
+
+FOLLOW computation (rounds continue until a round adds nothing):
+  FOLLOW iteration 1:
+    FOLLOW(A) adds c, $
+    FOLLOW(B) adds c, $
+    FOLLOW(C) adds $
+  FOLLOW sets:
+    S: { $ }
+    A: { c, $ }
+    B: { c, $ }
+    C: { $ }
+  FOLLOW iteration 2:
+    No additions; FOLLOW has converged.
+  FOLLOW sets:
+    S: { $ }
+    A: { c, $ }
+    B: { c, $ }
+    C: { $ }
+
+Final result:
+  FIRST sets:
+    S: { c, epsilon }
+    A: { epsilon }
+    B: { epsilon }
+    C: { c, epsilon }
+  FOLLOW sets:
+    S: { $ }
+    A: { c, $ }
+    B: { c, $ }
+    C: { $ }
