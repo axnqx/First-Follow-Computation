@@ -163,10 +163,3 @@ The complete output for all five checked-in cases is in
 5. Nullable `A` and nullable `C` around `B`; checks FOLLOW transfer through a
    nullable suffix chain.
 
-## Assignment submission archive
-
-The assignment screenshot asks for one ZIP named
-`Name_btech_roll_Assignment5.zip` (the screenshot's example says Assignment1).
-Replace `Name` and `roll` with your details, then include `first_follow.c`,
-`input.txt`, `output.txt`, and this README. Those personal naming details were
-not provided, so no guessed student-specific ZIP is included in the repo.
