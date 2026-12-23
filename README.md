@@ -1,8 +1,8 @@
 # FIRST and FOLLOW Computation
 
 This project computes the FIRST and FOLLOW sets of context-free grammars and
-prints every iteration so the result can be followed by hand. The program uses
-only Python 3's standard library.
+prints every iteration so the result can be followed by hand. The program is
+written in standard C and uses the C standard library.
 
 ## Problem statement
 
@@ -94,38 +94,38 @@ FIRST computation (rounds continue until a round adds nothing):
   FIRST iteration 1:
     FIRST(A) adds a, epsilon
   FIRST sets:
-    A: { a, epsilon }
     S: { }
+    A: { a, epsilon }
   FIRST iteration 2:
     FIRST(S) adds b, a
   FIRST sets:
-    A: { a, epsilon }
     S: { a, b }
+    A: { a, epsilon }
   FIRST iteration 3:
     No additions; FIRST has converged.
   FIRST sets:
-    A: { a, epsilon }
     S: { a, b }
+    A: { a, epsilon }
 
 FOLLOW computation (rounds continue until a round adds nothing):
   FOLLOW iteration 1:
     FOLLOW(A) adds b
   FOLLOW sets:
-    A: { b }
     S: { $ }
+    A: { b }
   FOLLOW iteration 2:
     No additions; FOLLOW has converged.
   FOLLOW sets:
-    A: { b }
     S: { $ }
+    A: { b }
 
 Final result:
   FIRST sets:
-    A: { a, epsilon }
     S: { a, b }
+    A: { a, epsilon }
   FOLLOW sets:
-    A: { b }
     S: { $ }
+    A: { b }
 ```
 
 The complete output for all five checked-in cases is in
@@ -133,22 +133,25 @@ The complete output for all five checked-in cases is in
 
 ## Discussion of the code
 
-- `parse_input` removes comments and blank lines, reads each case, expands
-  alternatives into separate productions, and reports malformed input with a
-  useful message.
-- `classify_symbols` identifies nonterminals from the set of production
-  left-hand sides. Any other right-hand symbol is a terminal.
-- `compute_first` applies the FIRST rules until no set changes. For a sequence
-  on a right-hand side, it adds FIRST of each symbol from left to right, skips
-  `epsilon` while continuing through nullable symbols, and adds `epsilon` only
-  when the whole sequence is nullable.
+- `read_line` skips blank lines and comments; `trim` removes surrounding
+  whitespace. `symbol_id` assigns each distinct grammar symbol an integer ID.
+- `load_grammar` reads the start symbol and production count. `parse_production`
+  splits each production's alternatives and stores each as a separate rule.
+  Symbols on a production's left side are the nonterminals; other symbols are
+  terminals.
+- The `first` and `follow` tables store set membership as Boolean values.
+  `nt_row` maps a nonterminal's symbol ID to its row in those tables.
+- `compute_first` repeatedly applies the FIRST rules. For each right side, it
+  adds FIRST of symbols from left to right, skips `epsilon` while continuing
+  through nullable symbols, and adds `epsilon` only when the full right side
+  can be empty.
 - `compute_follow` starts with `$` in FOLLOW(start). For each nonterminal on a
-  right-hand side, it adds FIRST of the suffix without `epsilon`; if the suffix
-  is empty or nullable, it also adds FOLLOW of the production's left side.
-  Repeated rounds handle dependencies and cycles until no set changes.
-- `ordered`, `show_set`, and `print_table` make set output stable and readable.
-- `run` coordinates the cases and prints the trace. `main` handles file or
-  standard-input use and reports input/file errors.
+  right side, it adds FIRST of the remaining suffix without `epsilon`; if that
+  suffix is empty or nullable, it also adds FOLLOW of the production's left
+  side. Repeated rounds handle dependencies and cycles until no set changes.
+- `print_set`, `print_additions`, `print_table`, and `print_grammar` format the
+  intermediate trace and final result. `main` opens the optional input file,
+  processes every case, and reports input errors.
 
 ## Test cases included
 
