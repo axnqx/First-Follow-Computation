@@ -1,17 +1,3 @@
-# FIRST and FOLLOW Computation
-
-This project computes the FIRST and FOLLOW sets of context-free grammars and
-prints every iteration so the result can be followed by hand. The program is
-written in standard C and uses the C standard library.
-
-## Problem statement
-
-Given one or more context-free grammars, compute FIRST(X) for each nonterminal
-X and FOLLOW(X) for each nonterminal X. FIRST contains the terminals that can
-begin strings derived from X, and contains `epsilon` when X can derive the
-empty string. FOLLOW contains the terminals that can appear immediately after
-X in a sentential form; `$` marks the end of the input and belongs to the
-FOLLOW set of the start symbol.
 
 ## Program
 
